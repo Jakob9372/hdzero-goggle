@@ -1,7 +1,5 @@
 # What this fork does
-The stock screen brighness levels from the goggles 2 are stupid and I wanted more control between the level 0 and 1, so I made the 13 levels spaced so the brightness changes exponentally. The only change is for the goggles 2 the switch case in src\driver\screen-google2.c. Also I found that my goggles show vertical lines at lower brighness, this is the hardware itself though and on the stock firmware you only see it on level 0, with my fix its present till about level 4. Might only be my specific oleds though. If you also notice vertical lines reachout, I haven't heard of anyone else yet. It's still on ripples firmware 1.2.2
-
-
+The stock screen brighness levels from the goggles 2 are stupid and I wanted more control between the level 0 and 1, so I made the 13 levels spaced so the brightness changes exponentally. The only change is for the goggles 2 the switch case in src\driver\screen-google2.c. Also I found that my goggles show vertical lines at lower brighness, this is the hardware itself though and on the stock firmware you only see it on level 0, with my fix its present till about level 4. Might only be my specific oleds though. If you also notice vertical lines reach out! I haven't heard of anyone else yet. It's still on ripples firmware 1.2.2
 
 # ripples' Custom HDZero Goggles Firmware
 
