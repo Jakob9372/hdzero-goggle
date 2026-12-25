@@ -356,7 +356,7 @@ static void MFPGA_Set1080P30() {
     I2C_Write(ADDR_FPGA, 0x06, 0x0F);
 }
 
-// OLED brightness setting
+// OLED brightness setting (logarithmic curve from 0x0020 to 0x02F0)
 static void screen_brightness(uint8_t level) {
     uint16_t dh = 0, dl = 0;
 
@@ -367,49 +367,50 @@ static void screen_brightness(uint8_t level) {
         break;
     case 11:
         dh = 0x0002;
-        dl = 0x00C0;
+        dl = 0x0043;
         break;
     case 10:
-        dh = 0x0002;
-        dl = 0x0090;
+        dh = 0x0001;
+        dl = 0x00BD;
         break;
     case 9:
-        dh = 0x0002;
-        dl = 0x0060;
+        dh = 0x0001;
+        dl = 0x0057;
         break;
     case 8:
-        dh = 0x0002;
-        dl = 0x0030;
+        dh = 0x0001;
+        dl = 0x0008;
         break;
     case 7:
-        dh = 0x0002;
-        dl = 0x0000;
+        dh = 0x0000;
+        dl = 0x00CB;
         break;
     case 6:
-        dh = 0x0001;
-        dl = 0x00D0;
+        dh = 0x0000;
+        dl = 0x009C;
         break;
     case 5:
-        dh = 0x0001;
-        dl = 0x00A0;
+        dh = 0x0000;
+        dl = 0x0078;
         break;
     case 4:
-        dh = 0x0001;
-        dl = 0x0070;
+        dh = 0x0000;
+        dl = 0x005D;
         break;
     case 3:
-        dh = 0x0001;
-        dl = 0x0040;
+        dh = 0x0000;
+        dl = 0x0047;
         break;
     case 2:
-        dh = 0x0001;
-        dl = 0x0010;
+        dh = 0x0000;
+        dl = 0x0037;
         break;
     case 1:
         dh = 0x0000;
-        dl = 0x00E0;
+        dl = 0x002A;
         break;
     case 0:
+    default:
         dh = 0x0000;
         dl = 0x0020;
         break;
